@@ -358,7 +358,7 @@ function start(THREE) {
       view = { left, right: W - 12, cy: 0.5 + pad / 2 / H, h: 1 - (pad + 30) / H };
     }
     else {
-      const copy = section.querySelector('.cyclus-actions').getBoundingClientRect();
+      const copy = section.querySelector('.cyclus-stats').getBoundingClientRect();
       const top = copy.bottom - stage.getBoundingClientRect().top + 8;
       const bottom = reduced ? Math.min(H, top + W * 1.05) : H - section.querySelector('.cyclus-steps').offsetHeight - 24;
       view = { left: 4, right: W - 4, cy: (top + bottom) / 2 / H, h: Math.max(0.25, (bottom - top) / H) };
