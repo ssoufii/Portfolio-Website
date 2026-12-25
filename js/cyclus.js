@@ -46,6 +46,17 @@ function goFlat() {
 }
 if (reduced) goFlat();
 
+// The "Latest Project!" sticker lands once the section is properly in view
+if (!reduced) {
+  const stamp = section.querySelector('.cyclus-stamp');
+  stamp.classList.add('is-waiting');
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    stamp.classList.replace('is-waiting', 'is-stamped');
+  }, { threshold: 0.6 }).observe(section.querySelector('.cyclus-stage'));
+}
+
 new IntersectionObserver((entries, io) => {
   if (!entries.some(e => e.isIntersecting)) return;
   io.disconnect();
@@ -472,7 +483,7 @@ function start(THREE) {
   let raf = 0, last = 0, seen = false;
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    const dt = Math.min(0.05, (now - last) / 1000 || 0);
+    const dt = Math.min(0.1, (now - last) / 1000 || 0);
     last = now;
     clock += dt;
     if (seen && intro < 1) intro = Math.min(1, intro + dt / 3.4);

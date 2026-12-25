@@ -163,7 +163,27 @@
 .cyclus-tag b { display: block; font-size: 16px; font-weight: 600; }
 .cyclus-tag i { display: block; font-size: 14px; font-style: normal; color: var(--cy-soft); }
 
+/* Sticker in the corner */
+.cyclus-stamp {
+  position: absolute;
+  z-index: 2;
+  top: 96px;
+  right: 28px;
+  width: 136px;
+  height: 136px;
+  transform: rotate(12deg);
+  filter: drop-shadow(0 3px 5px rgba(6, 11, 92, .45));
+  font-family: inherit;
+  pointer-events: none; }
+.cyclus-stamp.is-waiting { opacity: 0; }
+.cyclus-stamp.is-stamped { animation: cyclus-stamp .42s .5s both; }
+@keyframes cyclus-stamp {
+  0% { opacity: 0; transform: rotate(-6deg) scale(1.9); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  55% { opacity: 1; transform: rotate(12deg) scale(.93); animation-timing-function: ease-out; }
+  100% { opacity: 1; transform: rotate(12deg) scale(1); } }
+
 @media (max-width: 991.98px) {
+  .cyclus-stamp { top: 90px; right: 20px; width: 120px; height: 120px; }
   .cyclus-copy { justify-content: flex-start; padding-top: 96px; padding-bottom: 20px; }
   .cyclus-copy > * { max-width: 560px; }
   .cyclus-brand { margin-bottom: 14px; font-size: 22px; }
@@ -182,6 +202,10 @@
   .cyclus-tag::before { width: 16px; margin-right: 6px; }
   .cyclus-tag b { font-size: 14px; }
   .cyclus-tag i { font-size: 12px; } }
+
+@media (max-width: 575.98px) {
+  .cyclus-copy { padding-top: 100px; }
+  .cyclus-stamp { top: 79px; right: 6px; width: 64px; height: 64px; } }
 
 /* Short laptop windows */
 @media (min-width: 992px) and (max-height: 720px) {
@@ -204,4 +228,4 @@
   .cyclus.is-flat.has-3d .cyclus-steps { margin-top: 110vw; } }
 @media (prefers-reduced-motion: reduce) {
   .cyclus { height: auto; }
-  .cyclus *, .cyclus *::before { transition: none !important; } }
+  .cyclus *, .cyclus *::before { transition: none !important; animation: none !important; } }
